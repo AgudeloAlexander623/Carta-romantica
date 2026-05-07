@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, con amor ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-hearts" id="heartsContainer"></div>
+
+    <div id="welcomeScreen" class="screen welcome-screen">
+        <div class="glass-card welcome-card">
+            <h1 class="title">Para ti, con amor</h1>
+            <p class="subtitle">Toca para abrir tu sorpresa</p>
+            <button id="openButton" class="btn-open">Abrir Carta 💌</button>
+        </div>
+    </div>
+
+    <div id="letterScreen" class="screen letter-screen hidden">
+        <div class="glass-card letter-card">
+            <div class="letter-header">
+                <h2 class="letter-title">Mi amor,</h2>
+            </div>
+            <div class="letter-body">
+                <p id="typedText" class="typed-text"></p>
+            </div>
+            <button id="seePhotos" class="btn-action hidden">Ver nuestros recuerdos 📸</button>
+        </div>
+    </div>
+
+    <div id="galleryScreen" class="screen gallery-screen hidden">
+        <div class="glass-card gallery-card">
+            <h2 class="gallery-title">Nuestros momentos</h2>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="images/photo1.jpg" alt="Recuerdo 1" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23ffb6c1%22/><text x=%2250%%22 y=%2250%%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22>Agrega tu foto</text></svg>'">
+                </div>
+                <div class="photo-item">
+                    <img src="images/photo2.jpg" alt="Recuerdo 2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23ffb6c1%22/><text x=%2250%%22 y=%2250%%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22>Agrega tu foto</text></svg>'">
+                </div>
+                <div class="photo-item">
+                    <img src="images/photo3.jpg" alt="Recuerdo 3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23ffb6c1%22/><text x=%2250%%22 y=%2250%%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22>Agrega tu foto</text></svg>'">
+                </div>
+            </div>
+            <button id="backToLetter" class="btn-action">Volver a la carta 💕</button>
+            <button id="restartBtn" class="btn-action">Volver al inicio 🏠</button>
+        </div>
+    </div>
+
+    <div class="music-controls">
+        <button id="musicToggle" class="btn-music" title="Reproducir/Pausar música">🎵</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
