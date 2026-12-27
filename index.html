@@ -53,10 +53,34 @@
         <button id="musicToggle" class="btn-music" title="Reproducir/Pausar música">🎵</button>
     </div>
 
+    <div class="music-controls">
+        <aside id="musicDock" class="music-dock" aria-label="Música dedicada" aria-hidden="true">
+            <div class="music-dock__head">
+                <span>musica</span>
+                <button id="musicClose" type="button" class="music-dock__close" aria-label="Cerrar panel">✕</button>
+            </div>
+
+            <div id="musicTrackList" class="music-track-list"></div>
+            <div id="musicEmbedHost" class="music-embed-host"></div>
+            <div id="musicFallback" class="music-fallback" hidden>
+                <p class="music-fallback__title" data-fallback-title></p>
+                <p class="music-fallback__text" data-fallback-dedication></p>
+                <p class="music-fallback__note">Si el reproductor está bloqueado o pide sesión, ábrela directo:</p>
+                
+                <div class="music-fallback__actions">
+                    <a data-fallback-link href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">Abrir en YouTube Music</a>
+                    <button id="musicRetry" type="button">Reintentar</button>
+                </div>
+            </div>
+        </aside>
+        <button id="musicToggle" class="btn-music" type="button" title="Abrir/cerrar música" aria-expanded="false">🎵</button>
+    </div>
+
+    <!--
     <audio id="bgMusic" loop>
         <source src="music/song.mp3" type="audio/mpeg">
     </audio>
-
+    -->
     <script src="script.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ const bgMusic = document.getElementById('bgMusic');
 const heartsContainer = document.getElementById('heartsContainer');
 
 const chars = [...letterText];
-let charIndex = 0;
+let charIndex = 0;s
 let isTyping = false;
 
 function createFloatingHearts() {
@@ -98,3 +98,38 @@ musicToggle.addEventListener('click', () => {
 });
 
 createFloatingHearts();
+
+
+import { MUSIC_TRACKS } from './data/letter-content.js';
+import { createAudioModule } from './modules/audio.js';
+
+const dockEl = document.getElementById('musicDock');
+const musicToggle = document.getElementById('musicToggle');
+const musicClose = document.getElementById('musicClose');
+const musicRetry = document.getElementById('musicRetry');
+const openButton = document.getElementById('openButton');
+
+const audio = createAudioModule({
+  tracks: MUSIC_TRACKS,
+  hostEl: document.getElementById('musicEmbedHost'),
+  fallbackEl: document.getElementById('musicFallback'),
+  trackListEl: document.getElementById('musicTrackList'),
+  dockEl
+});
+
+musicToggle?.addEventListener('click', () => {
+  audio.toggle();
+  musicToggle.setAttribute('aria-expanded', String(dockEl.classList.contains('is-open')));
+});
+
+musicClose?.addEventListener('click', () => {
+  audio.setOpen(false);
+  musicToggle?.setAttribute('aria-expanded', 'false');
+});
+
+musicRetry?.addEventListener('click', () => audio.retry());
+
+openButton?.addEventListener('click', () => {
+  audio.mountTrack(0, { openDock: true });
+  musicToggle?.setAttribute('aria-expanded', 'true');
+});
